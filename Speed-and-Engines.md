@@ -3,6 +3,8 @@
 Each engine is best at its own speeds, and **Mach 1 is a real wall**. This page helps you pick engines and get through
 the sound barrier.
 
+How to shape a ship for speed and keep it stable: [Designing Aircraft](Designing-Aircraft).
+
 ## The speed ladder
 
 | Speed | Best engine | Why |
@@ -52,7 +54,7 @@ takes up:
 Near Mach 1 two things happen at once:
 
 1. **The hull's drag spikes.** A sleek hull meets a sharp drag peak right at Mach 1, then slips through to a supersonic
-   cruise. Its drag falls back fast past Mach 1.1. A **blocky** ship meets a much bigger wall (up to about 3 times its
+   cruise. Its drag falls back fast past Mach 1.1. A **blocky** ship meets a much bigger wall (up to about 5 times its
    subsonic drag) and stalls out below Mach 1.
 2. **Jets are at their weakest** (76 % at Mach 1).
 

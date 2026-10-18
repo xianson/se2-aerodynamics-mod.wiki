@@ -92,7 +92,10 @@ past about **4 g**. A light large-block plane yields near **8 g** and breaks pas
 
 Very fast flight heats the hull.
 
-- Heating starts from about **Mach 2** and is full from about **Mach 2.5**, less in thin air.
+- The hull heats toward the air's **total temperature** (the air's own plus speed² / 2010, in K), never past it. In dense
+  air, functional blocks start to weaken from about **Mach 2.3** and armour from about **Mach 2.5**; it's less in thin,
+  cold air. Sharp noses and thin edges heat fastest. Details: [Designing Aircraft](Designing-Aircraft#heat).
+- The **plasma** glow starts at about Mach 2.
 - You get **plasma** glowing around the hull, **vapour** around the edges near the sound barrier, and **wingtip trails**.
 - Blocks hotter than they can take **lose health**, and heat weakens the structure either way.
 - Hot spots leave **scorch marks**. Heat shields can take far more heat than armour.

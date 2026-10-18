@@ -34,8 +34,9 @@ side has a conveyor port. It costs the same to build as the matching hydrogen th
 | 6.0 | 20 % |
 | past 6 | 0 |
 
-- **Air only.** Thrust scales with air density: none in space, and less in thin air. It scales with height the same way
-  a jet does, so the speed where it beats a jet holds at altitude.
+- **Air only.** Thrust is proportional to the air density (in kg/m³, at most 1.25x): none in space, and less in thin
+  air. A vanilla planet's surface air (1.0) gives the full rating; air of 0.4 kg/m³ gives 40 %. Jets fade differently:
+  full thrust down to 0.8 kg/m³, then down to nothing at 0.2.
 - **You need a booster** to get to Mach 0.5 and beyond: jets, rockets, turboprops for the first part, or a dive.
 
 ## Hydrogen

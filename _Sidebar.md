@@ -4,6 +4,7 @@
 - [Getting Started](Getting-Started)
 - [How Flight Works](How-Flight-Works)
 - [Speed and Engines](Speed-and-Engines)
+- [Designing Aircraft](Designing-Aircraft)
 
 **Blocks**
 - [Control Surfaces](Control-Surfaces)
