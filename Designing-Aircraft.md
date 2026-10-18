@@ -31,19 +31,12 @@ changes the balance at once.
 
 ## Offset thrust: balance your engines
 
-**Offset thrust is core to this mod.** Each thruster pushes where it sits, so thrust is a force *and* a turn:
+Each thruster pushes where it sits.
 
-- **Balance thrust around the CoM.** In each direction you thrust, the engines' combined line should pass through the
-  CoM. The build hints show it: the blue line is the thrust, the **amber arm** means it misses the CoM by 0.25 m or more.
-- **Losing an engine on one side yaws you** (or pitches you, for engines above or below). Out of fuel, damaged, shot
-  off: the other side's thrust now turns the ship. Engines close to the centreline cost less when one quits.
-- **Gyros and control surfaces hold it only within their real authority.** The flight controller uses the thrusters
-  themselves to steer as well, but it never adds torque your parts can't make. If the turn from lopsided thrust is more
-  than they can hold, the ship turns anyway, and **CONTROL LIMIT** / **LOSS OF CONTROL** warn you first.
-- **Centre of mass moves, thrust lines don't.** Fuel burning off or cargo moving shifts the CoM, so a balanced layout
-  can drift out of balance in flight. Keep tanks near the CoM.
-- The world setting *Off-centre thrust turns ships* ([Settings](Settings)) turns this off and gives the game's normal
-  thrust at the CoM, but it also turns off the engines' Mach curves and steering by thrust.
+- **Balance thrust around the CoM** in every direction you thrust. An **amber arm** in the hints means the line misses.
+- **One engine out on one side yaws you** (or pitches you). Engines near the centreline cost less when one quits.
+- **Gyros and surfaces hold it only within their real authority.** CONTROL LIMIT warns first.
+- Fuel burning off moves the CoM, so keep tanks near it.
 
 ## See it while you build: the build hints
 
