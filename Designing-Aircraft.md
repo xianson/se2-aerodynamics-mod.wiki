@@ -29,6 +29,22 @@ All the air's forces together act along one line. The point on that line nearest
 The CoM is the game's. The mod reads it again every tick, so anything that moves it (fuel burning off, a wing shot away)
 changes the balance at once.
 
+## Offset thrust: balance your engines
+
+**Offset thrust is core to this mod.** Each thruster pushes where it sits, so thrust is a force *and* a turn:
+
+- **Balance thrust around the CoM.** In each direction you thrust, the engines' combined line should pass through the
+  CoM. The build hints show it: the blue line is the thrust, the **amber arm** means it misses the CoM by 0.25 m or more.
+- **Losing an engine on one side yaws you** (or pitches you, for engines above or below). Out of fuel, damaged, shot
+  off: the other side's thrust now turns the ship. Engines close to the centreline cost less when one quits.
+- **Gyros and control surfaces hold it only within their real authority.** The flight controller uses the thrusters
+  themselves to steer as well, but it never adds torque your parts can't make. If the turn from lopsided thrust is more
+  than they can hold, the ship turns anyway, and **CONTROL LIMIT** / **LOSS OF CONTROL** warn you first.
+- **Centre of mass moves, thrust lines don't.** Fuel burning off or cargo moving shifts the CoM, so a balanced layout
+  can drift out of balance in flight. Keep tanks near the CoM.
+- The world setting *Off-centre thrust turns ships* ([Settings](Settings)) turns this off and gives the game's normal
+  thrust at the CoM, but it also turns off the engines' Mach curves and steering by thrust.
+
 ## See it while you build: the build hints
 
 With the **Orbital Mod** installed, holding a block to place while aiming at a ship shows the design hints. Without the
@@ -186,7 +202,8 @@ above where you fly. See [How Flight Works](How-Flight-Works#stalling).
 1. **CoM first.** Put the heavy things (engines, tanks, cargo) where you want the CoM, then build the wing around it.
 2. **Main wing at or slightly behind the CoM.** A tail far back. A fin behind the CoM.
 3. **Tanks near the CoM.** Then burning fuel doesn't move it far. Check the hints with **full and empty** tanks.
-4. **Thrust line through the CoM.** No amber arm in the hints, or one you meant.
+4. **Thrust line through the CoM** in every direction you thrust. No amber arm in the hints, or one you meant. Check
+   what one engine out on each side does: enough gyro and surface to hold it?
 5. **Hints say stable** (green dot) with the nose toward you. Check a little nose-up and a little sideslip too.
 6. **Going supersonic? The ring must be green as well.**
 7. **Enough control at your top speed.** Gyros don't scale with speed; surfaces do. Fly it and watch for CONTROL LIMIT.
