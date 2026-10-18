@@ -63,11 +63,6 @@ Any mod can add a section to the shared **Mods** tab, with no code shared: find 
 `"ModSettings/v1"` in the game's options screen (or create it), then add an `Expander` tagged
 `"ModSettings/v1/<YourModId>"`. Details: docs/API.md, *Settings*.
 
-## Blocks
-
-The mod's block definition GUIDs are stable. A mod that used to depend on "Aerodynamics Mod Blocks" now only needs the
-Aerodynamics Mod.
-
 ## More developer docs
 
 - [`docs/ARCHITECTURE.md`](https://github.com/xianson/se2-aerodynamics-mod/blob/master/docs/ARCHITECTURE.md): how

@@ -79,10 +79,6 @@ Without it they aren't shown.
 **Where are the ducted fans / the 1x1 control surface / the 1x1 airbrake / the scoop?** They're no longer in the G
 menu. Ships that already have them keep them.
 
-**I loaded a world that used "Aerodynamics Mod Blocks".** That companion mod is now part of this one. Remove
-"Aerodynamics Mod Blocks" from the world's mod list (Load > the world > Mods) before loading. Your ships keep their
-blocks.
-
 ## Known issues
 
 - **Single player and hosting only.** A remote multiplayer client sees the game's normal flight.

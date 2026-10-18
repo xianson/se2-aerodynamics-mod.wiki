@@ -27,5 +27,3 @@ Good to know:
 - The first time a world loads, every ship builds its drag table once. Very large ships take up to about a minute and
   fly roughly until it's done. After that the table is cached on disk.
 - Single player and hosting only for now. English only.
-- The companion mod "Aerodynamics Mod Blocks" is now part of this mod. Remove it from old worlds' mod lists; ships keep
-  their blocks.
