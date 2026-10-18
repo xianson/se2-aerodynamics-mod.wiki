@@ -37,7 +37,7 @@ You don't set anything up on your blocks. The whole ship's shape counts, wings o
 
 ## Links
 
-- **Steam Workshop:** _coming soon_ <!-- TODO: Workshop item URL -->
+- **Steam Workshop:** [Aerodynamics Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3822388536)
 - **Report a bug or ask a question:** [GitHub Issues](https://github.com/xianson/se2-aerodynamics-mod/issues)
   (how to attach your log: [Troubleshooting and FAQ](Troubleshooting-and-FAQ#reporting-a-bug))
 - **Source code:** [github.com/xianson/se2-aerodynamics-mod](https://github.com/xianson/se2-aerodynamics-mod)

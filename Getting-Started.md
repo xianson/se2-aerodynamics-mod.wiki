@@ -21,7 +21,7 @@ How to add it:
 
 ## 2. Install the mod
 
-**From the Steam Workshop (recommended):** _coming soon_. <!-- TODO: Workshop URL. Subscribe, then add it to the world (step 3). -->
+**From the Steam Workshop (recommended):** [subscribe here](https://steamcommunity.com/sharedfiles/filedetails/?id=3822388536), then add it to the world (step 3).
 
 **As a local mod:**
 

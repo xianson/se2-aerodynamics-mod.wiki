@@ -24,6 +24,6 @@
 - [Changelog](Changelog)
 
 ---
-[Workshop](#) <!-- TODO: Workshop URL --> ·
+[Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3822388536) ·
 [Issues](https://github.com/xianson/se2-aerodynamics-mod/issues) ·
 [Repo](https://github.com/xianson/se2-aerodynamics-mod)
