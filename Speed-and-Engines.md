@@ -19,6 +19,34 @@ Where they cross over (sea level, per kW of power):
   atmospheric thruster is the most power-efficient vanilla one and takes over from about Mach 0.40.
 - **Jet → ramjet:** from about **Mach 1.9-2.0**, at sea level and at altitude alike.
 
+## The curves
+
+All plots are at sea level, at full throttle, from the mod's own curves and block ratings. The curves' small wiggles
+are real: the game smooths between the curve's points.
+
+**Each engine's thrust as a share of its rating:**
+
+![Thrust by Mach as a share of the rating](images/engine_curves.png)
+
+**One block of each kind, by size class.** These are raw thrust figures, so they ignore power, fuel and the space each block
+takes up:
+
+![Thrust by Mach for one block of each kind, per size class](images/engine_thrust_by_size.png)
+
+- On raw thrust a turboprop only leads below about **Mach 0.15**. Its strength is **thrust per kW** (next plot): a
+  turboprop plane flies on a fraction of a jet's power.
+- The jets peak at **Mach 1.7** (180 % of their rating), well above anything else air-breathing there.
+- The ramjets take over from about **Mach 1.9**.
+- Hydrogen thrusters and solid rockets are flat at every speed. Solid rocket stacks give up to 3x (√ of the segments).
+
+**Thrust per kW of power** (the electric engines):
+
+![Thrust per kW by Mach: turboprop against the vanilla atmospheric thrusters](images/engine_thrust_per_kw.png)
+
+**Air from the side.** The angle between the intake and the airflow:
+
+![Thrust against the angle of the airflow, per engine](images/engine_inlet_angle.png)
+
 ## The Mach wall
 
 Near Mach 1 two things happen at once:
