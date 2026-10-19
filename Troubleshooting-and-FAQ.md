@@ -20,7 +20,10 @@ A main rotor twists the ship the other way (counter-clockwise seen from above). 
   to what your ship can hold against its torque. With no anti-torque at all you get **no lift**. Add anti-torque (a
   longer tail arm is the cheapest way) or more gyros.
 - **Spin-up:** give it about 6 seconds after switching it on. There's no lift below 60 % rpm.
-- **Dampeners off means double gravity.** Space Engineers 2's world gravity multiplier is 2. With dampeners on, the game's gravity hold cancels your weight before that doubling, so hovering costs thrust equal to 1x your weight. With dampeners off there is no hold: you must out-thrust 2x your weight yourself. A helicopter that hovers at half its rotor with dampeners on can't climb with them off. Size the rotor for 2x weight (hover under about 40 % of its thrust with dampeners on) if you want to fly with dampeners off. (Vanilla behaviour, not a mod bug.)
+- **Not enough rotor for a hover.** The world's gravity multiplier is 2, and with dampeners on the mod holds the ship
+  up with real thrust (world setting *Honest dampeners*, on by default). So dampeners on or off, a hover needs thrust
+  above **2x your weight**. Size the rotor for about 2.5x (it then hovers at 80 %). Turn *Honest dampeners* off for the
+  game's own hold, where dampeners hover you on 1x.
 
 How much anti-torque each rotor needs: [Helicopter Rotors](Helicopter-Rotors#how-much-anti-torque).
 
@@ -30,13 +33,15 @@ Mach 1 is meant to be a wall. Check:
 
 1. **Shape:** a blocky ship stalls out below Mach 1 whatever its thrust. You need a long, pointed, smooth body with a
    small frontal area.
-2. **Thrust:** the sleekest test fighter needs jet thrust of about **2 times its weight at sea level**, or about
-   **1.5 times at high altitude**.
-3. **Engines:** turboprops give nothing past Mach 0.75. Jets (vanilla atmospheric thrusters) are at their weakest right
-   at Mach 1 (76 %). Hydrogen thrusters and [solid rockets](Solid-Rocket-Motors) don't pinch.
-4. **Drag you forgot:** gear down, airbrakes open (is the parking brake on?), blocks sticking out.
-5. **Sideslip** costs jet thrust at speed. Fly straight into the air.
-6. **Climb or dive:** it's easier high up, and a shallow dive can push you through.
+2. **Thrust:** the sleekest test fighter needs jet thrust of about **1.6 times its weight at sea level**, or about
+   **1.2 times at high altitude**.
+3. **Wings:** thick, straight wings add a lot of wave drag near Mach 1. Thin, swept ones much less.
+4. **Engines:** turboprops give nothing past Mach 0.75. Jets (vanilla atmospheric thrusters) are at their subsonic low
+   at Mach 0.85 (85 %) and gain from ram air from there. Hydrogen thrusters and [solid rockets](Solid-Rocket-Motors)
+   are flat with speed.
+5. **Drag you forgot:** gear down, airbrakes open (is the parking brake on?), blocks sticking out.
+6. **Sideslip** costs jet thrust at speed. Fly straight into the air.
+7. **Climb or dive:** it's easier high up, and a shallow dive can push you through.
 
 More: [Speed and Engines](Speed-and-Engines#the-mach-wall).
 

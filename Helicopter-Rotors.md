@@ -10,9 +10,9 @@ same group)
 
 | Block | Mast | Rotor disc | Blade tip radius | Static thrust | Power at full thrust |
 |---|---|---|---|---|---|
-| Helicopter Rotor 0.5 m | 0.5 m cube | 5.5 m across (11 x 11 cells) | 2.5 m | 67 kN | 53 kW |
-| Helicopter Rotor 1.5 m | 1.5 m cube | 16.5 m across | 7.5 m | 600 kN | 474 kW |
-| Helicopter Rotor 2.5 m | 2.5 m cube | 27.5 m across | 12.5 m | 1.67 MN | 1.32 MW |
+| Helicopter Rotor 0.5 m | 0.5 m cube | 5.5 m across (11 x 11 cells) | 2.5 m | 100 kN | 79 kW |
+| Helicopter Rotor 1.5 m | 1.5 m cube | 16.5 m across | 7.5 m | 900 kN | 711 kW |
+| Helicopter Rotor 2.5 m | 2.5 m cube | 27.5 m across | 12.5 m | 2.5 MN | 1.98 MW |
 
 The disc is one cell layer on top of the mast. All three sizes have the same disc loading, and they draw half the power
 per newton of a vanilla atmospheric thruster (0.79 kW per kN).
@@ -21,7 +21,7 @@ per newton of a vanilla atmospheric thruster (0.79 kW per kN).
 
 | You do | The rotor does |
 |---|---|
-| **Up / down thrust** (Space / C) | **Collective:** more or less lift. With dampeners on, the game's hover hold works as usual. |
+| **Up / down thrust** (Space / C) | **Collective:** more or less lift. With dampeners on, the ship holds a hover with real rotor thrust (see [Tips](#tips-and-pitfalls)). |
 | **Steer** (pitch / roll) | **Cyclic:** the disc tilts, which tilts the thrust. That turns the ship and also moves it the way it tilts. |
 | **Yaw** | Done by your anti-torque (a [Reversible Rotor](Reversible-Rotor), other thrusters, gyros, or surfaces in forward flight). |
 
@@ -65,11 +65,11 @@ anti-torque.
 
 | Main rotor | Reaction at full thrust (about) | Enough to hold it fully |
 |---|---|---|
-| 0.5 m | ~17 kN·m | One Reversible Rotor at a short arm (even about 0.3 m), or gyros |
-| 1.5 m | ~450 kN·m | **One Reversible Rotor at 7.5 m** behind the mast (its tip radius) |
-| 2.5 m | ~2,100 kN·m | **Three Reversible Rotors at 12.5 m**, or two at about 22 m (two at 12.5 m hold ~87 %) |
+| 0.5 m | ~25 kN·m | One Reversible Rotor at a short arm (even about 0.3 m) |
+| 1.5 m | ~675 kN·m | **One Reversible Rotor at 7.5 m** behind the mast (its tip radius) |
+| 2.5 m | ~3,100 kN·m | **Three Reversible Rotors at 12.5 m**, or two at about 22 m (two at 12.5 m hold ~87 %) |
 
-A Reversible Rotor gives 85 kN, so its torque is 85 kN times its distance from the main rotor's axis. Gyros add to it.
+A Reversible Rotor gives 128 kN, so its torque is 128 kN times its distance from the main rotor's axis. Gyros add to it.
 
 ## How to build a helicopter
 
@@ -78,7 +78,7 @@ A Reversible Rotor gives 85 kN, so its torque is 85 kN times its distance from t
 2. **Tail boom** sticking out behind, with a [Reversible Rotor](Reversible-Rotor) at the end, its axis **sideways**
    (horizontal, at right angles to the boom).
 3. **Gyros** help with yaw and steady the ship.
-4. **Power:** the 1.5 m rotor draws about 0.5 MW at full thrust.
+4. **Power:** the 1.5 m rotor draws about 0.7 MW at full thrust.
 5. **Keep the disc clear** of the hull, the tail and the ground. See [Rotor Strikes](Rotor-Strikes).
 
 ## Tips and pitfalls
@@ -86,7 +86,11 @@ A Reversible Rotor gives 85 kN, so its torque is 85 kN times its distance from t
 - **The ship spins:** not enough anti-torque, or the tail rotor is facing the wrong axis. See
   [Troubleshooting](Troubleshooting-and-FAQ#my-helicopter-spins-or-wont-lift-off).
 - **Won't lift off:** the limiter is capping you. Add anti-torque (a longer tail arm is the cheapest) or more gyros.
-- **Dampeners off means double gravity.** Space Engineers 2's world gravity multiplier is 2. With dampeners on, the game's gravity hold cancels your weight before that doubling, so hovering costs thrust equal to 1x your weight. With dampeners off there is no hold: you must out-thrust 2x your weight yourself. A helicopter that hovers at half its rotor with dampeners on can't climb with them off. Size the rotor for 2x weight (hover under about 40 % of its thrust with dampeners on) if you want to fly with dampeners off.
+- **Hovering takes thrust for twice your weight.** Space Engineers 2's world gravity multiplier is 2, so a ship feels
+  twice its planet weight. With dampeners on, the mod holds it up with real thrust against that, within your rotors'
+  maximum (world setting *Honest dampeners*, on by default). Dampeners on or off, you need rotor thrust above 2x your
+  weight to hover: at 2.5x the ship hovers at 80 % and climbs at 0.5 g; at 1.5x it sinks. With *Honest dampeners* off
+  you get the game's own hold: with dampeners on, a hover costs thrust for 1x your weight.
 - **Counter-rotating rotors aren't available yet.** Every main rotor turns the same way, so two main rotors side by
   side or in tandem add their torque rather than cancel it. You still need anti-torque.
 - **Structure:** the rotor's lift, cyclic and torque all go through the mast's mount. A thin mount under a big rotor can

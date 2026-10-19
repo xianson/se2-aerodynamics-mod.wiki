@@ -26,7 +26,8 @@ air:
   your ship, including wide low plates. They give strong lift, with a stall at high angles and changes near the speed of
   sound. A fuselage or a flat brick also makes some lift. Nothing needs to be tagged as a wing.
 - **Shape matters.** A long, pointed, smooth ship has far less drag than a box of the same size, and it slips through
-  the sound barrier much more easily (see [Speed and Engines](Speed-and-Engines)).
+  the sound barrier much more easily (see [Speed and Engines](Speed-and-Engines)). Thin, swept wings have less wave
+  drag than thick, straight ones.
 - **Ground effect.** Close to the ground (within about a wingspan), wings get a bit more lift and less drag.
 - **Damage changes it at once.** Lose a wing and the ship's forces update within a fraction of a second. A badly
   damaged ship flies like one.

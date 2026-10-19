@@ -10,10 +10,10 @@ In a world: pause menu > **Settings** > **Mods** tab > section **Aerodynamics**.
   use it, such as the Orbital Mod.
 - Each group shows its everyday settings. More are under a collapsed **Advanced** part, and each group has a **Reset to
   defaults** button.
-- **World settings** (flight model, structure, heat, performance) are the same for everyone in the world and are saved
+- **World settings** (flight model, structure, heat, performance, quick launch) are the same for everyone in the world and are saved
   **with the world**. Only the host, or you in single player, can change them. A change is written into the save the
   next time the world is saved.
-- **Client settings** (HUD, feel and audio, visual effects) are your own, on your PC.
+- **Client settings** (HUD, feel and audio, visual effects, controls) are your own, on your PC.
 - A world setting the host has fixed in their settings file shows as **locked**.
 
 ## World settings
@@ -26,8 +26,17 @@ In a world: pause menu > **Settings** > **Mods** tab > section **Aerodynamics**.
 | **Drag strength** | 1× | Multiplies drag (0-10). |
 | **Lift strength** | 1× | Multiplies lift from wings, control surfaces and the hull (0-10). |
 | **Off-centre thrust turns ships** | On | Thrusters push where they sit, and the flight controller steers with them. Off gives the game's normal thrust (applied at the centre of mass, no Mach curve, no inlet angle). |
+| **Gyro strength** | 0.25× | Every gyro's torque (0.05-1; 1 is vanilla). Weaker gyros let the air, control surfaces and off-centre thrust matter. |
 | **Wind** | On | The game's wind moves the air you fly through. |
 | **Hinge control surfaces** | Off | Drive vanilla hinges carrying flaps as control surfaces on piloted ships. |
+
+Under **Advanced**:
+
+- **Honest dampeners** (on): dampeners hold the ship up with real thrust against the gravity it feels (the world's
+  gravity multiplier, 2, included), within the thrusters' maximum. A hover then needs thrust for twice the planet
+  weight, and super dampeners brake with real thrust. Off: the game's own dampeners, which hover on one weight of thrust.
+- **Gyro saturation** (on): gyros held hard in one direction fill up and fade to a quarter of their torque, and recover
+  when eased off. **Gyro momentum capacity** (15 s) sets how long a full-torque hold takes to fill them.
 
 ### Structure and damage
 
@@ -54,6 +63,13 @@ In a world: pause menu > **Settings** > **Mods** tab > section **Aerodynamics**.
 ### Performance (host)
 
 All of these are under **Advanced** (see below).
+
+### Quick launch
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Quick launch in creative** | On | In creative, seated in a cockpit, the quick launch key (Ctrl + T) lifts the ship over the ground, turns it level and sends it along its nose. Never in survival. |
+| **Launch altitude** | 1000 m | How high over the ground (100-5000). |
 
 ## Client settings (your PC)
 
@@ -92,6 +108,13 @@ All of these are under **Advanced** (see below).
 |---|---|---|
 | **Ships with effects** | 4 | How many ships (nearest first) show flight effects at once (1-32). |
 | **Effect distance** | 4000 m | Ships further away show no flight effects. |
+
+### Controls
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Quick launch key** | T | A letter, or Off. |
+| **Quick launch modifier** | Ctrl | Held with the key: None, Ctrl, Shift or Alt. |
 
 ---
 
@@ -132,6 +155,10 @@ Settings marked **rebuild** below make every ship rebuild its air model (a few s
 | `Aero.GroundEffect` | Ground effect | true | | More lift and less drag near the ground. |
 | `Aero.UpperAtmosphere` | Thin upper air | true | | Air thins smoothly past the atmosphere's edge. Off = the game's hard edge. |
 | `Control.ThrustTurnRate` | Thruster steering max turn rate | 0.8 rad/s | 0.1-3 | The fastest turn thruster steering asks for. |
+| `Gyros.TorqueScale` | Gyro strength | 0.25 | 0.05-1 | Every gyro's torque x this. |
+| `Physics.HonestDampeners` | Honest dampeners | true | | The dampeners' gravity hold and braking use real thrust. Off = the game's own dampeners. |
+| `Gyros.Saturation` | Gyro saturation | true | | Gyros fill up and fade under a steady load. |
+| `Gyros.SaturationSeconds` | Gyro momentum capacity | 15 s | 2-120 | Seconds of full torque one way before they're full (they fade from half). |
 
 **Structure and damage**
 
@@ -191,6 +218,14 @@ Settings marked **rebuild** below make every ship rebuild its air model (a few s
 | `Entry.HeatLag` | Heat-up / cool-down time | 2 s | 0.05-30 | How fast the hull heats and cools. |
 | `Heat.ScorchSpots` | Scorch marks per ship | 4 | 0-16 | The most scorch marks per ship. |
 
+**Quick launch**
+
+| Name | Menu label | Default | Range | What it does |
+|---|---|---|---|---|
+| `QuickLaunch.Creative` | Quick launch in creative | true | | The creative quick launch key works in this world. |
+| `QuickLaunch.AltitudeM` | Launch altitude | 1000 m | 100-5000 | Height over the ground. Never lower than the ship is. |
+| `QuickLaunch.SpeedMps` | Launch speed (0: cruise) | 0 m/s | 0-1000 | Speed along the nose. 0 = the ship's cruise speed (its top speed at 3/4 throttle; 150 m/s if it has none). |
+
 **Performance (host)**
 
 | Name | Menu label | Default | Range | What it does |
@@ -236,6 +271,8 @@ Settings marked **rebuild** below make every ship rebuild its air model (a few s
 | `Fx.MaxGrids` | Ships with effects | 4 | 1-32 |
 | `Fx.Range` | Effect distance | 4000 m | 100-50000 |
 | `Fx.SpawnPerTick` | Effect build-up speed | 48 | 1-200 |
+| `QuickLaunch.Key` | Quick launch key | 20 (T) | 0-26 (0 off, 1-26 A-Z) |
+| `QuickLaunch.Modifier` | Quick launch modifier | 1 (Ctrl) | 0-3 (none, Ctrl, Shift, Alt) |
 
 ### Other notes for admins
 

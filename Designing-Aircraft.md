@@ -182,13 +182,16 @@ above where you fly. See [How Flight Works](How-Flight-Works#stalling).
 | Feature | In this mod |
 |---|---|
 | **What counts as a wing** | A flat plate lying in one of the grid's planes: aspect ratio 1.5 or more (or 0.5 or more and at least 2 m²), at most half as thick as its chord. Nothing needs tagging. |
-| **Thickness** | Up to **12 %** of the chord: full best lift (1.2). Thicker: less. 25 %: about 0.97. 50 %: about 0.52. |
+| **Thickness** | Up to **12 %** of the chord: full best lift (1.2). Thicker: less. 25 %: about 0.97. 50 %: about 0.52. Thicker wings also have **more wave drag** (see below). |
 | **Aspect ratio** (span² / area) | Higher: a steeper lift slope and **less induced drag**. |
 | **Pieces of one wing** | Pieces in one plane, overlapping fore and aft and meeting along the span, fly as one wing with the tip-to-tip aspect ratio. |
 | **Stacked wings** (biplanes) | Wings above each other, overlapping, rob each other of lift and add induced drag. |
 | **Camber and incidence** | Read from the cells (see [Pitch](#pitch)). |
 | **Profile drag** | Friction on both skins. |
-| **Sweep** | Read from the planform. It only changes the Mach number the wing's lift "feels" (Mach x cos sweep). **No drag effect.** |
+| **Leading edge** | The edge facing the air, worked out every tick. The way the ship was built doesn't matter. |
+| **Sweep** | Read from the planform, at the leading edge. The wing "feels" Mach x cos sweep, for its lift and its wave drag. |
+| **Wave drag** | Each wing has its own, from its thickness, sweep and lift. It starts later and stays lower on a thin, swept wing: a thin swept wing has about 1/8 the wave drag of a thick straight one at Mach 1.2. Block wings count as **0.4 of their real thickness** here (12-19 % reads as 5-8 %). |
+| **Lift drag past Mach 1** | Lift costs more drag through the transonic band: a straight wing at Mach 1.5 pays about 3 times its subsonic induced drag for the same lift. |
 
 ## Design checklist
 
@@ -208,29 +211,32 @@ above where you fly. See [How Flight Works](How-Flight-Works#stalling).
 The Mach wall in this mod is three things at once:
 
 1. **The hull's wave drag:** a multiplier on the hull's whole drag, set by how streamlined it is (next section).
-2. **The hull's pressures change law.** Faces facing the air go from the subsonic law to the supersonic one
+2. **The wings' wave drag:** each wing's own, from its thickness and sweep ([Wings](#wings-what-the-mod-reads)).
+3. **The hull's pressures change law.** Faces facing the air go from the subsonic law to the supersonic one
    (pressure ~ 2 x cos² of the face's angle to the air, and no pressure recovered at the tail). For a blocky hull the
    change runs from about Mach 0.6 to 1.2. A **sleek** hull holds its subsonic pressures from about Mach 0.8 to 1.6, then
    gives way fully by **Mach 3**.
-3. **Jets are at their weakest:** 76 % at Mach 1 ([details](Vanilla-Thrusters-in-Atmosphere)).
+
+The jets don't dip: they're at 108 % of their rating at Mach 1 and rising ([details](Vanilla-Thrusters-in-Atmosphere)).
 
 What that adds up to, from the mod's own bench: the sleek F-6 test fighter against a plain box of the same frontal area.
-The numbers are each one's drag coefficient as a multiple of its own at Mach 0.6.
+The numbers are each one's drag coefficient as a multiple of its own at Mach 0.6. The F-6 column includes its wings;
+its hull alone peaks at x1.12.
 
 | Mach | F-6 (sleek) | Box (blocky) |
 |---|---|---|
-| 0.8 | x1.00 | x1.7 |
-| 0.9 | x1.06 | x3.4 |
-| **1.0** | **x1.12** | **x5.1** |
-| 1.2 | x1.03 | x5.3 |
-| 1.5 | x1.00 | x4.4 |
+| 0.8 | x1.01 | x1.7 |
+| 0.9 | x1.17 | x3.4 |
+| **1.0** | **x1.26** | **x5.1** |
+| 1.2 | x1.17 | x5.3 |
+| 1.5 | x1.09 | x4.4 |
 | 2.0 | x1.51 | x3.6 |
 | 2.4 | x2.56 | |
 | 3.0 | **x3.58** | x2.9 |
 
-- The sleek hull's wall is a **sharp, low peak right at Mach 1**, gone by Mach 1.3.
+- The sleek ship's wall is a **low peak right at Mach 1**, mostly gone by Mach 1.5.
 - The box's wall is **five times** its subsonic drag and falls off slowly. On the thrust that takes the F-6 through
-  Mach 1, the box stalls out at **Mach 0.5**.
+  Mach 1, the box stalls out at **Mach 0.45**.
 - **Past Mach 1.7 even a sleek hull's drag climbs again**, to 3.6 times by Mach 3, as its pressures move over to the
   supersonic law. Mach 2-3 is a second wall: slower to build than Mach 1's, but higher.
 
@@ -279,9 +285,7 @@ The wave drag also starts later on a sleek hull (Mach 0.8 against 0.7).
 
 | Real-world idea | Here |
 |---|---|
-| **Area rule** (pinching the body at the wings) | **Not modelled.** The wave drag is one multiplier on the whole hull. Shape the nose, the tail and what sticks out instead. |
-| **Swept wings for less drag** | **No effect on drag.** Wings have no wave drag of their own. Sweep only delays the Mach changes to a wing's lift. |
-| **Thin wings for less wave drag** | Thin wings help for other reasons: their front and tip edges are hull faces (less frontal area), and thick wings lose best lift. |
+| **Area rule** (pinching the body at the wings) | **Not modelled.** The hull's wave drag is one multiplier on the whole hull. Shape the nose, the tail and what sticks out instead. |
 | **Dihedral** | Not modelled (see [Roll](#roll)). |
 | **Wing twist, winglets** | Not modelled. Each wing has one angle to the air; aspect ratio is span² / area. |
 | **Tail blanking, downwash on the tail** | Not modelled. |
@@ -294,8 +298,8 @@ Three things shift it:
 - **The hull's pressures change law** (above), which moves where the hull's force acts.
 - **Wing lift changes with Mach.** A wing's lift slope rises toward Mach 1, then falls past it. When the front and rear
   wings change by different amounts, the CoP moves.
-- **Each wing's lift point slides along its chord** by up to **22 % of the chord**, from Mach 0.7 to 1.3 (of the speed
-  across its leading edge).
+- **Each wing's lift point slides aft** by up to **22 % of the chord**, from Mach 0.7 to 1.3 (of the speed across its
+  leading edge).
 
 On the F-6, a little nose-up in dense air, the CoP sits furthest forward near **Mach 0.9** and moves about **0.7 m
 back** by **Mach 3**. Your ship will differ: **check both the dot (Mach 0.5) and the ring (Mach 2)** in the hints, and
@@ -305,8 +309,8 @@ keep both green.
 
 | Speed | Engine | Key numbers |
 |---|---|---|
-| To Mach 0.6 | [Turboprop](Turboprops) | Fades from Mach 0.6, gone at 0.75. |
-| Mach 0.6-2 | Atmospheric thrusters (jets) | 76 % at Mach 1, **180 % at Mach 1.7**, gone at Mach 2.8. Full thrust in air of 0.8 kg/m³ or more, a third at 0.4, none at 0.2. |
+| To Mach 0.65 | [Turboprop](Turboprops) | Constant power past 100 m/s. Fades from Mach 0.6, gone at 0.75. |
+| Mach 0.6-2 | Atmospheric thrusters (jets) | 85 % at Mach 0.85, 108 % at Mach 1, **198 % at Mach 1.6**, gone at Mach 2.8. Full thrust in air of 0.8 kg/m³ or more, a third at 0.4, none at 0.2. |
 | Mach 2-6 | [Ramjet](Ramjets) | Nothing below Mach 0.5, 100 % at Mach 2.5, **105 % at Mach 3**. Thrust x the air density (in kg/m³, at most x1.25). Unstarts past 10° off the airflow. |
 | Anywhere | Hydrogen, ion, [solid rockets](Solid-Rocket-Motors) | Flat with speed. |
 
@@ -318,9 +322,9 @@ The F-6 on the bench, level flight, thrust as static jet thrust over weight:
 
 | Air | T/W to break Mach 1 | Then reaches |
 |---|---|---|
-| 1.225 kg/m³ | 1.94 | Mach 1.62 (Mach 1.74 on T/W 2.5) |
-| 0.8 kg/m³ | 1.15 | |
-| 0.4 kg/m³ (speed of sound 298 m/s) | 1.46 | Mach 1.62 (Mach 1.64 on T/W 1.5) |
+| 1.225 kg/m³ | 1.55 | Mach 1.44 (Mach 1.74 on T/W 2.5) |
+| 0.8 kg/m³ | 0.92 | |
+| 0.4 kg/m³ (speed of sound 298 m/s) | 1.17 | Mach 1.44 (Mach 1.64 on T/W 1.5) |
 
 - **Thin air cuts drag faster than it cuts jet thrust**, down to 0.8 kg/m³ where jets still have full thrust. Below
   that the jets fade too, but at 0.4 kg/m³ you still need less than in dense air.
@@ -391,9 +395,10 @@ ship: 43 t, small blocks, streamlining 1.0 nose-first.
 - **Nose:** a long slope of 2:1 or finer. Nothing flat facing forward. Fair the cockpit in with slopes.
 - **Body:** a small frontal area for the weight. Slopes, not steps. Taper the tail.
 - **Engines:** atmospheric thrusters in the tail, lined up with the direction of flight. Their intakes are open, so a
-  cowling in front of them costs nothing. Static jet thrust **about 2x the weight** in dense air, **1.5x** at
-  0.4 kg/m³.
-- **Wings:** thin, low aspect ratio is fine. Ailerons out at the tips.
+  cowling in front of them costs nothing. Static jet thrust **about 1.6x the weight** in dense air to break Mach 1
+  (2.5x takes it to Mach 1.7), **1.2x** at 0.4 kg/m³ (1.5x: Mach 1.6).
+- **Wings:** thin and swept, low aspect ratio is fine. A thick straight wing costs: the F-6's wings at their real
+  thickness would need T/W 2.4 instead of 1.55. Ailerons out at the tips.
 - **Tail:** fins and a horizontal tail far back. They must keep the **ring (Mach 2) green**, not just the dot.
 - **Control:** strong gyros, and surfaces. The air's push (dynamic pressure) at Mach 1.6 is about ten times what it
   is at Mach 0.5, and gyro torque doesn't grow with it.
@@ -433,7 +438,7 @@ ship: 43 t, small blocks, streamlining 1.0 nose-first.
 | **Pitches down when the gear comes out** | Gear drag below the CoM | Expected. Trim, or use less gear drag. |
 | **Noses up or down when the airbrakes open** | Airbrakes above or below the CoM | Move them level with the CoM, in pairs. |
 | **Pitches as you throttle up** | Thrust line misses the CoM | Line the engines up. Watch for the amber arm. |
-| **Stuck below Mach 1** | Blocky shape, or not enough thrust | Fine sloped nose, no flat faces, nothing sticking out. T/W about 2 in dense air. Climb. |
+| **Stuck below Mach 1** | Blocky shape, thick straight wings, or not enough thrust | Fine sloped nose, no flat faces, nothing sticking out. Thin, swept wings. T/W about 1.6 in dense air. Climb. |
 | **Breaks Mach 1, then tumbles** | CoP moves forward past the CoM at that Mach | Get the ring (Mach 2) green too: more tail, CoM forward. |
 | **CONTROL LIMIT at high speed** | The air's torque outgrows the gyros | More stability (less to fight), more control surface. |
 | **Ramjets cut out in turns** | Inlet past 10° off the airflow | Smoother turns. Align the ramjets with the flight path. |

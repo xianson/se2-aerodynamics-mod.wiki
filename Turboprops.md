@@ -1,7 +1,7 @@
 # Turboprops
 
 A propeller on a turbine. It has huge static thrust for the power it uses, and it's the most efficient engine below
-about Mach 0.6. Its thrust falls off as you speed up.
+about Mach 0.65. Its thrust falls off as you speed up.
 
 **G menu:** Aerodynamics > Aircraft Parts > **Turboprops**
 
@@ -21,17 +21,17 @@ top spine or the rear block.
 
 ## Thrust vs speed
 
-The turboprop gives full thrust up to **40 m/s** of true airspeed. After that it's "constant power": the thrust falls
-as 40 ÷ airspeed. Near the speed of sound the prop tips go supersonic, so the thrust fades from **Mach 0.6** and is
+The turboprop gives full thrust up to **100 m/s** of true airspeed. After that it's "constant power": the thrust falls
+as 100 ÷ airspeed. Near the speed of sound the prop tips go supersonic, so the thrust fades from **Mach 0.6** and is
 gone at **Mach 0.75**.
 
 | True airspeed (sea level) | Thrust |
 |---|---|
-| 0-40 m/s | 100 % |
-| 80 m/s | 50 % |
-| 120 m/s | 33 % |
-| 160 m/s | 25 % |
-| ~205 m/s (Mach 0.6) | ~20 % |
+| 0-100 m/s | 100 % |
+| 150 m/s | 67 % |
+| ~205 m/s (Mach 0.6) | ~49 % |
+| ~221 m/s (Mach 0.65) | ~30 % |
+| ~238 m/s (Mach 0.7) | ~14 % |
 | ~255 m/s (Mach 0.75) | 0 |
 
 - **Air only.** It needs air, and its thrust scales with the air's density (none in space, up to 1.25 times rating in

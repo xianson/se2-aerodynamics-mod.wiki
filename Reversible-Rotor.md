@@ -11,8 +11,8 @@ anywhere you want a thruster that works both ways.
 |---|---|
 | Block | 0.5 m cube (mast) |
 | Rotor disc | 2.5 m across (5 x 5 x 1 cells), blade tip radius 1.25 m |
-| Thrust | **85 kN either way** |
-| Power at full thrust | 134 kW (1.58 kW per kN, like a vanilla atmospheric thruster) |
+| Thrust | **128 kN either way** |
+| Power at full thrust | 202 kW (1.58 kW per kN, like a vanilla atmospheric thruster) |
 | Spin-up | about 6 s to its governed rpm, no thrust below 60 % rpm |
 | Speed | the helicopter rotor curve: a little extra up to Mach 0.2-0.3, half at Mach 0.5, none from 0.6 |
 | Air only | thrust scales with air density, none in space |

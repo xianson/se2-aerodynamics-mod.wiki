@@ -3,6 +3,26 @@
 The full, detailed changelog is
 [`CHANGELOG.md`](https://github.com/xianson/se2-aerodynamics-mod/blob/master/CHANGELOG.md) in the repo.
 
+## 1.0.1
+
+- **No transonic dip in the jets.** Atmospheric thrusters lapse to 85 % at Mach 0.85, then ram air lifts them: 108 % at
+  Mach 1, **198 % at Mach 1.6** (was 76 % at Mach 1 and 180 % at Mach 1.7). Ramjets still take over at Mach 1.9-2.0.
+- **Wings have their own wave drag**, from their thickness, sweep and lift: thin, swept wings cross Mach 1 far more
+  cheaply than thick, straight ones. Block wings count as 0.4 of their real thickness. Lift costs more drag past Mach 1.
+  The sleek test fighter now breaks Mach 1 at T/W about 1.55 at sea level (was 1.94). See
+  [Speed and Engines](Speed-and-Engines#the-mach-wall).
+- **Wings lead with the edge facing the air**, whichever way the ship was built.
+- **Turboprops:** constant power from **100 m/s** (was 40), so they keep full thrust longer.
+- **Helicopter rotors 1.5x:** 100 kN / 900 kN / 2.5 MN; the Reversible Rotor 128 kN. Same power per kN.
+- **Honest dampeners** (world setting, on): the dampeners hold a ship up with real thrust against the doubled gravity.
+  A hover needs thrust above 2x the planet weight, dampeners on or off. Off gives the game's own dampeners.
+- **Weaker gyros:** a quarter of their vanilla torque by default (*Gyro strength*), and they fade under a long one-way
+  load (*Gyro saturation*).
+- **Helicopters stay level unpiloted** when the rotor isn't right over the centre of mass: the cyclic trims it out.
+- **Quick launch (creative only):** seated, Ctrl + T lifts the ship to 1 km over the ground, levels it and sends it
+  off at cruise speed. Moved here from the Orbital Mod.
+- **Fixed:** a crash in the wingtip trails when a ship splits (for example after a rotor strike).
+
 ## 1.0.0 - first public release
 
 The first Workshop release. What you get:

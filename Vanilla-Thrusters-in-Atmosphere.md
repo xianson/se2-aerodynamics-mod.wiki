@@ -1,7 +1,7 @@
 # Vanilla Thrusters in Atmosphere
 
-The mod changes how the game's own thrusters behave in the air. **Atmospheric thrusters act as jets.** They lose
-thrust through the sound barrier, gain it back from ram air above it, and care where the air comes from. **Hydrogen
+The mod changes how the game's own thrusters behave in the air. **Atmospheric thrusters act as jets.** They lapse a
+little up to Mach 0.85, gain from ram air through and above the sound barrier, and care where the air comes from. **Hydrogen
 and ion thrusters act as rockets**, with the same thrust at any speed.
 
 ## Atmospheric thrusters: the Jet curve
@@ -12,24 +12,25 @@ An atmospheric thruster's maximum thrust follows your Mach number (airspeed ÷ t
 |---|---|---|
 | 0 | 100 % | |
 | 0.6 | 95 % | |
-| 0.85 | 85 % | |
-| 0.95 | 80 % | the transonic pinch |
-| **1.0** | **76 %** | its lowest point |
-| 1.1 | 95 % | |
-| 1.2 | 112 % | the ram rise begins |
-| 1.3 | 130 % | |
-| 1.5 | 165 % | |
-| **1.7** | **180 %** | its peak |
+| 0.85 | 85 % | its subsonic low; the ram rise begins |
+| **1.0** | **108 %** | |
+| 1.1 | 128 % | |
+| 1.2 | 148 % | |
+| 1.3 | 168 % | |
+| 1.45 | 194 % | |
+| **1.6** | **198 %** | its peak |
+| 1.7 | 185 % | |
 | 1.8 | 155 % | |
+| 1.9 | 120 % | |
 | 2.0 | 82 % | ramjets are stronger from here |
 | 2.2 | 45 % | |
 | 2.4 | 25 % | |
 | 2.8 | 0 | |
 
-- **The transonic pinch:** the intake chokes through Mach 1, right where the hull's drag peaks. That's what makes
-  Mach 1 a real wall.
-- **The ram rise:** past the barrier the ram pressure pushes the engine **above its rating**, so supersonic cruise is
-  easier than the crossing. The power draw stays the same, so that's free thrust.
+- **No transonic dip:** the thrust rises with ram pressure from Mach 0.85, through Mach 1. The wall at Mach 1 is the
+  hull's and the wings' drag ([Speed and Engines](Speed-and-Engines#the-mach-wall)).
+- **The ram rise:** the ram pressure pushes the engine **above its rating**, to about twice it at Mach 1.6. The power
+  draw stays the same, so that's free thrust.
 - **The game's own altitude falloff still applies on top.** Atmospheric thrusters lose thrust in thin air as in the
   unmodded game (about a third of their thrust where the air is a third as dense as at sea level, and none near the top
   of the atmosphere).
@@ -84,4 +85,4 @@ don't add huge drag.
 
 - **Breaking Mach 1** takes a sleek ship and plenty of jet thrust. See [Speed and Engines](Speed-and-Engines).
 - **Above Mach 2** switch to [ramjets](Ramjets); jets are done by Mach 2.8.
-- **Below about Mach 0.6** [turboprops](Turboprops) give far more thrust per kW.
+- **Below about Mach 0.65** [turboprops](Turboprops) give far more thrust per kW.
