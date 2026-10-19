@@ -13,7 +13,8 @@ The full, detailed changelog is
   [Speed and Engines](Speed-and-Engines#the-mach-wall).
 - **Wings lead with the edge facing the air**, whichever way the ship was built.
 - **Turboprops:** constant power from **100 m/s** (was 40), so they keep full thrust longer.
-- **Helicopter rotors 1.5x:** 100 kN / 900 kN / 2.5 MN; the Reversible Rotor 128 kN. Same power per kN.
+- **Helicopter rotors 1.5x:** 100 kN / 900 kN / 2.5 MN; same power per kN.
+- **Lower helicopter torque:** a tail at a rotor's tip radius now needs 3 % of its thrust (was 10 %); the Reversible Rotor is 38 kN.
 - **Honest dampeners** (world setting, on): the dampeners hold a ship up with real thrust against the doubled gravity.
   A hover needs thrust above 2x the planet weight, dampeners on or off. Off gives the game's own dampeners.
 - **Weaker gyros:** a quarter of their vanilla torque by default (*Gyro strength*), and they fade under a long one-way

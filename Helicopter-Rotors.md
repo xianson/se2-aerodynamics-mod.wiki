@@ -47,7 +47,7 @@ per newton of a vanilla atmospheric thruster (0.79 kW per kN).
 
 The engine turns the rotor **clockwise seen from above**, so the rotor turns the ship **the other way** (counter-clockwise
 from above). It's calibrated like a real helicopter's: at full rated thrust, a sideways thruster at the rotor's tip
-radius needs about **10 % of the rotor's thrust** to hold it. Past the rating (in dense air) the torque grows faster than
+radius needs about **3 % of the rotor's thrust** to hold it. Past the rating (in dense air) the torque grows faster than
 the thrust.
 
 **The controllability limiter** (always on) caps the rotor's thrust to what your ship can actually hold against that
@@ -65,11 +65,11 @@ anti-torque.
 
 | Main rotor | Reaction at full thrust (about) | Enough to hold it fully |
 |---|---|---|
-| 0.5 m | ~25 kN·m | One Reversible Rotor at a short arm (even about 0.3 m) |
-| 1.5 m | ~675 kN·m | **One Reversible Rotor at 7.5 m** behind the mast (its tip radius) |
-| 2.5 m | ~3,100 kN·m | **Three Reversible Rotors at 12.5 m**, or two at about 22 m (two at 12.5 m hold ~87 %) |
+| 0.5 m | ~7.5 kN·m | One Reversible Rotor at a short arm (about 0.25 m is enough) |
+| 1.5 m | ~200 kN·m | **One Reversible Rotor at 7.5 m** behind the mast (its tip radius) |
+| 2.5 m | ~940 kN·m | **Three Reversible Rotors at 12.5 m**, or two at about 16 m (two at 12.5 m hold ~87 %) |
 
-A Reversible Rotor gives 128 kN, so its torque is 128 kN times its distance from the main rotor's axis. Gyros add to it.
+A Reversible Rotor gives 38 kN, so its torque is 38 kN times its distance from the main rotor's axis. Gyros add to it.
 
 ## How to build a helicopter
 
